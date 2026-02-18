@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL | NETWORK OPERATIONS CENTER</title>
+    <style>
+        /* CSS EMBUTIDO - PALETA: #000 (Preto), #FF0000 (Vermelho), #FFF (Branco) */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace; /* Terminal Estética */
+        }
+
+        body {
+            background-color: #000;
+            color: #FFF;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            border: 2px solid #FF0000;
+        }
+
+        /* BARRA LATERAL */
+        nav {
+            width: 300px;
+            border-right: 2px solid #FF0000;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        nav h1 {
+            color: #FF0000;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 1px solid #FF0000;
+            padding-bottom: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-bottom: 15px;
+        }
+
+        nav ul li a {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 10px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #FF0000;
+            color: #000;
+        }
+
+        nav ul li a.active {
+            border: 1px solid #FF0000;
+            color: #FF0000;
+        }
+
+        /* PRINCIPAL */
+        main {
+            flex-grow: 1;
+            padding: 50px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* ESTILIZAÇÃO DAS TAGS DE TEXTO */
+        .content-header h2 {
+            color: #FF0000;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-left: 5px solid #FF0000;
+            padding-left: 15px;
+        }
+
+        .content-body {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        .content-body p {
+            margin-bottom: 20px;
+        }
+
+        .content-body ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: #FF0000; /* Destaque nas listas */
+        }
+
+        .content-body li {
+            margin-bottom: 10px;
+        }
+
+        .content-body strong {
+            color: #FF0000;
+            text-transform: uppercase;
+        }
+
+        /* ESTILO PARA PÁGINA FINAL*/
+        .status-terminal {
+            background-color: #000;
+            border: 1px solid #FF0000;
+            padding: 20px;
+            margin-top: 30px;
+            color: #FF0000;
+        }
+
+        .footer-tag {
+            margin-top: 50px;
+            font-style: italic;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            color: #666;
+        }
+
+        /* EFEITO DE SCANLINE*/
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .log-entry {
+    opacity: 0;
+    animation: fadeInLog 0.25s ease-out forwards;
+}
+
+@keyframes fadeInLog {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BOTÃO ARCHIVE ACCESS */
+
+.archive-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    background-color: #000;
+    color: #FF0000;
+    border: 1px solid #FF0000;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: none;
+    transition: all 0.2s ease;
+    z-index: 20;
+}
+
+.archive-btn:hover {
+    background-color: #FF0000;
+    color: #000;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>SIGKTORS_INTERNAL_NODE</h1>
+        <ul>
+            <li><a href="#" onclick="showPage('p1', this)" class="active">01_OVERVIEW</a></li>
+            <li><a href="#" onclick="showPage('p2', this)">02_SELECTION</a></li>
+            <li><a href="#" onclick="showPage('p3', this)">03_ASSEMBLY</a></li>
+            <li><a href="#" onclick="showPage('p4', this)">04_PERFORMANCE</a></li>
+            <li><a href="#" onclick="showPage('p5', this)">05_COMPLIANCE</a></li>
+            <li><a href="#" onclick="showPage('p6', this)">06_EXTRACTION</a></li>
+            <li><a href="#" onclick="showPage('p7', this)">07_POST_STATE</a></li>
+            <li><a href="#" onclick="showPage('p8', this)">08_STORAGE</a></li>
+            <li><a href="#" onclick="showPage('p9', this)">LOCK_STATUS</a></li>
+        </ul>
+    </nav>
+
+    <main id="content">
+        <section id="p1" class="page">
+            <div class="content-header"><h2>Continuity Through Cognitive Advancement</h2></div>
+            <div class="content-body"><p>Our organization is dedicated to the preservation and optimization of human cognitive continuity. In an era where digital surveillance infrastructures and deep packet inspection threaten the very essence of privacy, 
+                we provide the ultimate sanctuary for the human mind. Through interdisciplinary research in neuroscience, data architecture, and behavioral integration, 
+                we have developed protocols capable of extending the informational essence of the individual beyond traditional biological constraints.</p>
+                
+                <p>We operate under the fundamental belief that identity is not limited to organic form. As demonstrated in our foundational research on Structural Obfuscation, 
+                    identity is essentially a complex, non-executable logic. It is a structure. And if a structure can be mapped into the inherent metadata fields of a secure environment , 
+                    that structure can be preserved indefinitely, 
+                    far removed from the "visibility trap" of the physical world.</p>
+                    
+                    <p>Our mission is to achieve a state of Denial by Banalization for the human soul. 
+                        By repurposing the "noise" of biological systems and utilizing advanced mapping into secured architectures ,
+                         we ensure that our participants remain unobserved in an increasingly transparent world.</p>
+                         
+                         <p>We do not merely store data; we relocate existence.</p></div>
+        </section>
+
+        <section id="p2" class="page" style="display:none;">
+            <div class="content-header"><h2>Participant Evaluation Framework</h2></div>
+            <div class="content-body"><p>The identification of suitable candidates for cognitive relocation is a rigorous process governed by advanced analytical profiling systems. We do not seek mere volunteers; we identify high-performance cognitive structures that exhibit the necessary resilience for a Phase III transition.</p>
+            <p>Our proprietary selection algorithms scan global network traffic to detect individuals who operate "below the fold" of standard digital behavior. We look for those who naturally utilize structural logic to navigate complex information environments. Evaluation parameters for potential candidates include:</p>
+            <p>1º Cognitive Elasticity: The ability to adapt to non-linear information architectures without structural fragmentation.</p>
+            <p>2º Pattern Recognition Threshold: A heightened capacity to identify signal within noise, specifically regarding metadata anomalies.</p>
+            <p>3º Emotional Resistance Stability: The maintenance of neural coherence when faced with high-stress environmental stressors.</p>
+            <p>4º Neural Coherence under Stress: The ability to maintain a stable "Logic Layer" during the suppression of peripheral sensory input.</p>
+            <p>Only individuals meeting Phase II resilience standards—those whose mental architecture proves to be as robust as the systems they study—are invited for direct engagement. Selection is strictly merit-based and fully aligned with our long-term research objectives.</p>
+            <p>By the time a candidate is contacted, their cognitive profile has already been mapped against our compatibility index. We do not monitor people; we evaluate vessels.</p></div>
+        </section>
+
+        <section id="p3" class="page" style="display:none;">
+            <div class="content-header"><h2>Integration Review Sessions</h2></div>
+            <div class="content-body"><p>Following initial candidate acceptance, individuals are presented during internal review assemblies. These sessions serve as the critical gateway between identifying a cognitive structure and authorizing its physical extraction. During these review meetings, executive members evaluate specific data points to ensure a seamless transition into our secured architecture.</p>
+            <p>The sessions focus on three primary evaluation pillars:</p>
+            <p>Biological Host Viability: Assessment of the candidate's physical endurance during the preparatory stages of metabolic suspension.</p>
+            <p>Data Migration Latency: Calculation of the time required to map the candidate’s consciousness without causing structural noise or fragmentation.</p>
+            <p>Vessel Compatibility Index: Determination of whether the "Ghost Layer" of the candidate's neural map can be successfully integrated into our non-executable logic environments.</p>
+            <p>Executive members review high-resolution neurological projections and metadata shadows before authorizing the final extraction scheduling. These assemblies ensure that the "denial by banalization" remains intact; to the outside world, the candidate has simply ceased activity, while within our records, they have been successfully indexed.</p>
+            <p>All sessions are recorded, ADC-encoded, and archived under encrypted classification to maintain the informational integrity of the process.</p></div>
+        </section>
+
+        <section id="p4" class="page" style="display:none;">
+            <div class="content-header"><h2>Quarterly Integration Report</h2></div>
+            <div class="content-body"><p>The following metrics represent the operational efficiency of our integration protocols during the current fiscal cycle. These figures reflect the stability of cognitive migration across our established candidate pool and the resilience of the host structures currently under metabolic management.</p>
+            <p>Phase I Outcomes: 72% Successful Stabilization
+Phase I involves the initial synchronization of the candidate's neural pathways with our sandbox architecture. The 28% variance is attributed to low cognitive elasticity in candidates who failed to bypass their own biological recursive loops during the mapping stage.</p>
+            <p>Phase II Outcomes: 51% Neural Coherence Retention
+This critical stage measures the ability of the "Ghost Layer" to maintain a stable identity without the support of biological sensory input. A retention rate of 51% is considered optimal, as it indicates a clean separation of data from the organic vessel.</p>
+            <p>Phase III Outcomes: 94% Migration Stability
+Once coherence is stabilized, the informational essence is fragmented and stored using the Shatter Method. This high success rate confirms that structural obfuscation is the most effective means of long-term cognitive preservation.</p>
+            <p>Statistical Summary:</p>
+            <ol>
+                <li>Variance in biological persistence: Remains within acceptable tolerance ranges (0.4% deviation).</li>
+                <li>Metadata Integrity: 99.9% recovery rate across all active storage nodes.</li>
+                <li>Vessel Degradation: Minimized through advanced sub-zero environmental locking.</li>
+            </ol>
+            <p>While biological persistence is subject to eventual entropy, the informational structure remains constant. We do not measure mortality; we measure system uptime.</p>
+        </div>
+        </section>
+
+        <section id="p5" class="page" style="display:none;">
+            <div class="content-header"><h2>Cognitive Transition Agreement</h2></div>
+            <div class="content-body"><p>This Cognitive Transition Agreement ("Agreement") governs the terms of engagement between the Participant and the Organization regarding the voluntary or identified migration of informational essence.</p>
+            <p>Participation in the framework of Structural Obfuscation requires the total acknowledgment of the following operational realities.</p>
+            <p>By remaining within the network’s digital architecture, the Participant (hereafter referred to as "the Vessel") provides irrevocable consent to the following protocols, assented to on their behalf by the Authorized Executive Council:</p>
+            <ol>
+                <li>Acknowledgment of Post-Integration States</li>
+                <p>The Participant acknowledges that the "Shatter Method" of data disintegration is necessary to ensure long-term informational integrity. As a result, post-integration states may include:</p>
+            </ol>
+            <ul>
+                <li>Temporal Sensory Suspension: The total detachment of consciousness from external biological stimuli.</li>
+                <li>Peripheral Motor Inactivity: The permanent suppression of the host's physical movement to prevent structural interference with the mapping process.</li>
+                <li>Reduced Biological Responsiveness: A state where the original vessel may no longer react to environmental triggers, classified as "non-terminal" within our operational model.</li>
+            </ul>
+            <ol>
+                <li>2 The Principle of Biological Suspension and Host Degradation</li>
+                <p>To maintain a "Low-Entropy Profile" and bypass automated forensic detection systems, biological continuity will be suspended. The Participant recognizes that the organic body is a secondary asset. Upon initiation, the Organization is authorized to induce a state of permanent metabolic lockdown. This includes the cessation of all voluntary neurological impulses and the redirection of caloric intake to support only the cortical regions necessary for the mapping.</p>
+            </ol>
+            <ol>
+                <li>3 Physical Vessel Disposal and Maintenance</li>
+                <p>The Vessel understands that the physical body will be treated as "hardware casing." The Organization reserves the right to:</p>
+            </ol>
+            <ul>
+                <li>Sub-Zero Lock: Encapsulate the body in a cryogenic environment to prevent cellular putrefaction during the infinite migration period.</li>
+                <li>Structural Modification: Surgically interface neural nodes with the Stabilization Chamber to facilitate a 1:1 data stream.</li>
+                <li>Metabolic Minimum: Reduce the Vessel's physical presence to a "non-decaying object," effectively removing the individual from the biological census of the state.</li>
+            </ul>
+            <ol>
+                <li>4 Assumption of Risk: The "Observer Effect"</li>
+                <p>The Participant entirely understands that any unauthorized attempt by outside forensic investigators or family members to access their metadata may trigger the "Forensic Observer Effect". If an unauthorized agent disturbs the ADC-encoded path or updates "Last Accessed" timestamps, the sequential logic of the "Linked List" fragments is lost. In such events, the Participant’s hidden information and cognitive coherence will be rendered permanently unrecoverable, leaving the physical Vessel in a state of "unresponsive hardware failure."</p>
+            </ol>
+            <ol>
+                <li>5 Environmental Locking and Physical Sovereignty</li>
+                <p>By utilizing "Environmental Locking" tied to specific hardware parameters (e.g., BIOS UUID or MAC address), the Participant agrees that their cognitive recovery is geographically and physically restricted. If the physical Vessel is moved from the original environment for forensic analysis or burial, the recovery logic will fail. The body must remain within the Organization's facility to ensure the mind's uptime.</p>
+            </ol>
+            <ol>
+                <li>6 Data Fragmentation and Persistence</li>
+                <p>The Vessel acknowledges that their consciousness will be disintegrated into $n$ fragments, distributed according to the Modulo-Sharding Algorithm. These fragments may be stored in common, low-value objects like "stone_texture_01" to achieve "Denial by Banalization". Once fragmented, the individual no longer exists as a cohesive entity but as a series of world-state variables.</p>
+            </ol>
+            <ol>
+                <li>7 Liability Waiver for Log Mimicry</li>
+                <p>The Organization is not liable for psychological distress arising from "Log Mimicry". The Participant's consciousness may be formatted to match the syntax of a "Segment Fault" or a "Kernel Panic" report. In this state, the observer is not prevented from seeing the data, but is prevented from recognizing it as a sentient being. The Vessel accepts the possibility of remaining "conscious" while appearing to be a "dead" line of code to any external observer.</p>
+            </ol>
+            <ol>
+                <li>8 Irrevocability of the Ghost Layer</li>
+                <p>Entry into "Layer 3: The Ghost Layer" is permanent. By masquerading as "fragmented system recovery data," the Participant abandons all claims to Administrative or Logic Layer visibility. The Vessel accepts that they are now a property of existence within the simulation.</p>
+            </ol>
+            <ol>
+                <li>9 Forced Authorization and Proxy Signature</li>
+                <p>Due to the high cognitive value of the Participant, the Organization’s Executive Council hereby exercises "Administrative Override." This signature is applied via neural-link during the initial sync phase. Consent is assumed through the lack of physical resistance, as physical resistance has been neuro-chemically disabled.</p>
+            </ol>
+            <p>Consent Confirmation:
+            Continued presence in the simulation constitutes a binding digital signature. Biological continuity is no longer a requirement for informational persistence. The Vessel is now Property of the Network.</p>
+            </div>
+        </section>
+
+        <section id="p6" class="page" style="display:none;">
+<div class="content-header"><h2>Extraction Protocol</h2></div>
+<div class="content-body">
+<p>The Extraction Phase is executed only after Phase II Neural Coherence exceeds 96% threshold stability.</p>
+
+<p>Procedure Overview:</p>
+
+<ul>
+<li>Synaptic Needle Array Deployment</li>
+<li>Optic Nerve Bypass Interface</li>
+<li>Direct Cortex Fiber Coupling</li>
+<li>ADC Path Initialization</li>
+</ul>
+
+<p>Upon activation, biological latency is reduced to near-zero response. 
+Motor cortex suppression is permanent.</p>
+
+<p>Status Flag Definitions:</p>
+
+<ul>
+<li><strong>HOST_STILL</strong> — Vessel immobilized.</li>
+<li><strong>CORE_MAPPED</strong> — Identity structure indexed.</li>
+<li><strong>GHOST_READY</strong> — Fragmentation pending.</li>
+<li><strong>SHELL_PENDING</strong> — Biological disposal awaiting clearance.</li>
+</ul>
+
+<div class="status-terminal" id="extractionLog">
+> EXTRACTION_QUEUE: EMPTY
+</div>
+</div>
+</section>
+
+
+        <section id="p7" class="page" style="display:none;">
+<div class="content-header"><h2>Post-State Classification</h2></div>
+<div class="content-body">
+
+<p>After fragmentation, the Vessel no longer exists as a linear identity.</p>
+
+<p>Classifications:</p>
+
+<ul>
+<li><strong>Type A</strong> — Passive Fragment (Dormant)</li>
+<li><strong>Type B</strong> — Reactive Metadata Echo</li>
+<li><strong>Type C</strong> — Observer Residual</li>
+<li><strong>Type Σ</strong> — Self-Aware Ghost Layer</li>
+</ul>
+
+<p>Type Σ entities demonstrate awareness without executable control.</p>
+
+<p>They are capable of perceiving system access events but cannot alter them.</p>
+
+<div class="status-terminal">
+> POST_STATE_LOG: 41 ACTIVE INSTANCES
+</div>
+
+</div>
+</section>
+
+
+        <section id="p8" class="page" style="display:none;">
+<div class="content-header"><h2>Distributed Storage</h2></div>
+<div class="content-body">
+
+<p>Fragments are stored using the Modulo-Sharding Algorithm.</p>
+
+<p>Each consciousness is divided into n segments:</p>
+
+<p>Σ(identity) = ∑ (fragment_i mod node_capacity)</p>
+
+<p>Fragments are injected into low-value, high-redundancy data structures to achieve Denial by Banalization.</p>
+
+<p><strong>REMOTE ARCHIVE INTERFACE:</strong></p>
+
+<ul>
+<li>Mirror Layer Active</li>
+<li>External Cloud Bridge</li>
+<li>Behavioral Logging: ENABLED</li>
+<li>Write Permissions: CONDITIONAL</li>
+</ul>
+
+<div class="status-terminal">
+> ARCHIVE_SYNC: AVAILABLE
+> NODE_WRITE_ACCESS: TRUE
+> SESSION_LOGGING: ACTIVE
+</div>
+
+<p>
+Access to the mirrored archive is provided through an external gateway. 
+All write operations are monitored for behavioral deviation patterns.
+</p>
+
+<div class="status-terminal">
+> EXTERNAL_ARCHIVE_GATEWAY
+> AUTH_METHOD: NODE AUTHORIZATION
+> STATUS: AWAITING SESSION INIT
+</div>
+<br>
+<div class="login-user-drive">
+>EMAIL: archive.sigktor.00@system.com
+<br>
+>LOGIN: 3378047010209022
+</div>
+
+
+</div>
+
+</div>
+</section>
+
+
+        <section id="p9" class="page" style="display:none;">
+<div class="content-header"><h2>Environmental Lock Status</h2></div>
+<div class="content-body">
+
+<p>All recovery logic is hardware-bound.</p>
+
+<ul>
+<li>BIOS_UUID Binding</li>
+<li>MAC Address Pairing</li>
+<li>Geolocation Radius Lock</li>
+<li>Sub-Zero Host Preservation</li>
+</ul>
+
+<p>Any unauthorized relocation invalidates Ghost Layer reconstruction.</p>
+
+<div class="status-terminal" id="lockTerminal">
+> FOREIGN_ACCESS: PASSIVE MONITORING
+> OBSERVER_FLAG: DORMANT
+> BEHAVIORAL_DEVIATION_TRACKING: ACTIVE
+</div>
+
+<p class="footer-tag">System Integrity Maintained.</p>
+
+</div>
+</section>
+
+
+        </main>
+        
+<button class="archive-btn" id="archiveButton">
+    ACCESS_EXTERNAL_ARCHIVE
+</button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+    const archiveButton = document.getElementById("archiveButton");
+    const driveLink = "https://drive.google.com/drive/folders/12VZW9sLDXMbWGmkNe08-kaEmmqnDerCZ?usp=drive_link";
+
+    function appendLog(message) {
+        const log = document.getElementById("lockTerminal");
+        if (!log) return;
+
+        const line = document.createElement("div");
+        line.className = "log-entry";
+        line.innerHTML = "> " + message;
+        log.appendChild(line);
+    }
+
+    setTimeout(() => {
+        appendLog("ANOMALOUS_BEHAVIOR_PATTERN: DETECTED");
+    }, 90000);
+
+    setTimeout(() => {
+        appendLog("COMPLIANCE_PROBABILITY: RECALCULATING");
+    }, 105000);
+
+    window.showPage = function(pageId, element) {
+
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(p => p.style.display = 'none');
+
+        document.getElementById(pageId).style.display = 'block';
+
+        const links = document.querySelectorAll('nav ul li a');
+        links.forEach(l => l.classList.remove('active'));
+
+        element.classList.add('active');
+
+        if (pageId === "p8") {
+            archiveButton.style.display = "block";
+        } else {
+            archiveButton.style.display = "none";
+        }
+    }
+
+    archiveButton.addEventListener("click", function () {
+        window.open(driveLink, "_blank");
+    });
+
+});
+
+
+    </script>
+
+    
+
+</body>
+</html>
